@@ -1,8 +1,11 @@
-## temp </br> change-pfc-web-port
+### (A) Install mlat-client on :<br/>  -- Debian (Bullseye, Bookworm, Trixie, Forky)<br/>  -- Ubuntu (Jammy, Noble, Resolute, Tenacious) 
+```
+sudo bash -c "$(wget -O - https://github.com/abcd567a/temp/blob/master/install-mlat-client.sh)"
+```
+
+### (B) Change Planefinder Feeder's Web-Port 
 
 ```
-sudo bash -c "$(wget -O - https://github.com/abcd567a/temp/raw/main/change-pfc-web-port.sh)"    
+sudo bash -c "$(wget -O - https://github.com/abcd567a/temp/raw/master/change-pfc-web-port.sh)"    
 ```
-
-<br/>
 
