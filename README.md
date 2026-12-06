@@ -1,9 +1,10 @@
-### (A) Install mlat-client on :<br/>  -- Debian (Bullseye, Bookworm, Trixie, Forky)<br/>  -- Ubuntu (Jammy, Noble, Resolute, Tenacious) 
+### (A) Bash command to install mlat-client on :<br/>  -- Debian (Bullseye, Bookworm, Trixie, Forky)<br/>  -- Ubuntu (Jammy, Noble, Resolute, Tenacious) 
 ```
-sudo bash -c "$(wget -O - https://github.com/abcd567a/temp/blob/master/install-mlat-client.sh)"
+sudo bash -c "$(wget -O - https://github.com/abcd567a/temp/raw/master/install-mlat-client.sh)"
 ```
+<br/>
 
-### (B) Change Planefinder Feeder's Web-Port 
+### (B) Bash command to change Planefinder Feeder's Web-Port 
 
 ```
 sudo bash -c "$(wget -O - https://github.com/abcd567a/temp/raw/master/change-pfc-web-port.sh)"    
