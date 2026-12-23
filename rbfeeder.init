@@ -1,0 +1,77 @@
+#!/bin/bash
+
+### BEGIN INIT INFO
+# Provides:          rbfeeder
+# Required-Start:    $network $remote_fs $syslog $time
+# Required-Stop:     $network $remote_fs $syslog
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: AirNav RadarBox24 ADS-B Feeder.
+# Description:       ADS-B feeder sending data to RadarBox24.
+#
+### END INIT INFO
+
+. /lib/lsb/init-functions
+
+DAEMON=/usr/bin/rbfeeder
+RUNDIR=/var/run/rbfeeder
+PIDFILE=/var/run/rbfeeder.pid
+LOGFILE=/var/log/rbfeeder.log
+CONFFILE=/etc/rbfeeder.ini
+RUNAS=rbfeeder
+
+test -x $DAEMON || exit 5
+
+start() {
+    log_daemon_msg "Starting adsb-feeder" "rbfeeder"
+
+    # ensure the logfile exists with the right ownership
+    touch $LOGFILE
+    chown $RUNAS:$RUNAS $LOGFILE
+    chmod u+rw $LOGFILE
+
+    # create $RUNDIR with right ownership
+    mkdir -p $RUNDIR
+    chown $RUNAS:$RUNAS $RUNDIR
+    chmod 0755 $RUNDIR
+
+    # ensure config file permissions match rbfeeder.service
+    if [ -f $CONFFILE ]; then
+        chown $RUNAS:$RUNAS $CONFFILE
+        if command -v setfacl >/dev/null 2>&1; then
+            setfacl -m u:www-data:rwx $CONFFILE 2>/dev/null || true
+        fi
+    fi
+
+    /sbin/start-stop-daemon --start --output $LOGFILE --make-pidfile --pidfile $PIDFILE --oknodo --background --user $RUNAS --chuid $RUNAS --exec $DAEMON
+    status=$?
+    log_end_msg $status
+    return
+}
+
+stop() {
+    log_daemon_msg "Stopping feeder" "rbfeeder"
+    /sbin/start-stop-daemon --stop --quiet --oknodo --user $RUNAS --pidfile $PIDFILE --exec $DAEMON --retry=TERM/10/KILL/5
+    log_end_msg $?
+    rm -f $PIDFILE
+    return
+}
+
+case "$1" in
+    start)
+        start
+        ;;
+    stop)
+        stop
+        ;;
+    restart)
+        stop && sleep 2 && start
+        ;;
+    status)
+        status_of_proc -p $PIDFILE $DAEMON "feeder rbfeeder"
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|status}"
+        exit 2
+        ;;
+esac
