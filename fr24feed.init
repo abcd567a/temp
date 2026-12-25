@@ -27,7 +27,7 @@ run_pre_start() {
     # Run pre-start scripts as root (matching PermissionsStartOnly=true)
     # [ -x /usr/lib/fr24/install_dump1090.sh ] && /usr/lib/fr24/install_dump1090.sh || true
     # [ -x /usr/lib/fr24/unregister_kernel_modules.sh ] && /usr/lib/fr24/unregister_kernel_modules.sh || true
-    # [ -x /usr/lib/fr24/create_missing_directories.sh ] && /usr/lib/fr24/create_missing_directories.sh || true
+    [ -x /usr/lib/fr24/create_missing_directories.sh ] && /usr/lib/fr24/create_missing_directories.sh || true
 
     "$DAEMON" --validate-config --config-file="$CONFIG" >/dev/null 2>&1 || {
         log_failure_msg "Configuration validation failed for $CONFIG"
