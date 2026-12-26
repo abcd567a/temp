@@ -22,6 +22,7 @@ echo " "
 sleep 3
 sed -i 's/systemctl status fr24feed/service fr24feed status/' /usr/bin/fr24feed-status
 
+echo " "
 echo -e "\e[1;95mFix unnecessary folder /var/log/fr24feed\e[0;39m"
 echo " "
 sleep 3
