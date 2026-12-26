@@ -34,6 +34,8 @@ apt-get update -y
 apt-get install dirmngr -y
 
 # Import GPG key for the APT repository
+mkdir -p /etc/apt/keyrings
+chmod 0755 /etc/apt/keyrings
 wget -O- https://${REPO}/flightradar24.2026.pub | gpg --dearmor > /etc/apt/keyrings/flightradar24.gpg
 
 # Add APT repository to the apt sources.list, removing older entries if exist
@@ -58,7 +60,7 @@ sed -i 's/systemctl status fr24feed/service fr24feed status/' /usr/bin/fr24feed-
 echo -e "\e[1;95mFix unnecessary folder /var/log/fr24feed\e[0;39m"
 echo " "
 sleep 3
-sudo sed -i 's/\/var\/log\/fr24feed//' /usr/lib/fr24/create_missing_directories.sh
+sed -i 's/\/var\/log\/fr24feed//' /usr/lib/fr24/create_missing_directories.sh
 
 echo " "
 echo -e "\e[1;92mInstallation of fr24feed completed...\e[0;39m"
