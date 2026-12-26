@@ -17,6 +17,7 @@ echo -e "\e[1;95mInstall downloaded fr24feed.deb \e[0;39m"
 sleep 3
 apt install /usr/local/adsb/fr24feed_1.0.57-1_amd64.deb
 
+echo " "
 echo -e "\e[1;95mFix fr24feed-status (from systemd to sysvinit)\e[0;39m"
 echo " "
 sleep 3
