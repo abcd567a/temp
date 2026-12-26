@@ -22,8 +22,12 @@ echo " "
 sleep 3
 sed -i 's/systemctl status fr24feed/service fr24feed status/' /usr/bin/fr24feed-status
 
-echo -e "\e[1;95mSignup...\e[0;39m"
+echo -e "\e[1;95mFix unnecessary folder /var/log/fr24feed\e[0;39m"
+echo " "
+sleep 3
+sudo sed -i 's/\/var\/log\/fr24feed//' /usr/lib/fr24/create_missing_directories.sh
 
+echo -e "\e[1;95mSignup...\e[0;39m"
 echo " "
 sleep 3
 fr24feed --signup
