@@ -4,9 +4,9 @@
 
 MONITOR_FILE=/dev/shm/decoder.txt
 
-if [[ ! -e /usr/bin/service && ! -L /usr/bin/service ]]; then
-    ln -s /usr/sbin/service /usr/bin/service
-fi
+#if [[ ! -e /usr/bin/service && ! -L /usr/bin/service ]]; then
+#    ln -s /usr/sbin/service /usr/bin/service
+#fi
 
 service fr24feed status >/dev/null 2>&1 || {
     log_failure_msg "FR24 Feeder/Decoder Process"
