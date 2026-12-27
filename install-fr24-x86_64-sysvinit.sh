@@ -31,13 +31,13 @@ if [ ! -e /usr/local/bin/systemctl ]; then
 #!/bin/sh
 case "$1" in
   start|stop|restart|reload|status)
-    exec service "$2" "$1"
+    exec /usr/sbin/service "$2" "$1"
     ;;
   enable)
-    exec update-rc.d "$2" defaults
+    exec /usr/sbin/update-rc.d "$2" defaults
     ;;
   disable)
-    exec update-rc.d "$2" remove
+    exec /usr/sbin/update-rc.d "$2" remove
     ;;
   *)
     exit 0
@@ -45,6 +45,9 @@ case "$1" in
 esac
 EOF
   chmod +x /usr/local/bin/systemctl
+fi
+if [ ! -e /usr/bin/systemctl ]; then
+  ln -sf /usr/local/bin/systemctl /usr/bin/systemctl
 fi
 
 echo -e "\e[1;95mSetting up flightradar24 repository...\e[0;39m"
