@@ -22,6 +22,31 @@ wget -O /etc/init.d/fr24feed https://github.com/abcd567a/temp/raw/master/fr24fee
 chmod +x /etc/init.d/fr24feed
 update-rc.d fr24feed defaults
 
+echo " "
+echo -e "\e[1;95mCreating systemctl wrapper for SysVinit compatibility...\e[0;39m"
+echo " "
+sleep 3
+if [ ! -e /usr/local/bin/systemctl ]; then
+  cat << 'EOF' > /usr/local/bin/systemctl
+#!/bin/sh
+case "$1" in
+  start|stop|restart|reload|status)
+    exec service "$2" "$1"
+    ;;
+  enable)
+    exec update-rc.d "$2" defaults
+    ;;
+  disable)
+    exec update-rc.d "$2" remove
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+EOF
+  chmod +x /usr/local/bin/systemctl
+fi
+
 echo -e "\e[1;95mSetting up flightradar24 repository...\e[0;39m"
 echo " "
 sleep 3
