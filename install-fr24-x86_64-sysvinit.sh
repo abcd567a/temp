@@ -1,20 +1,29 @@
 #!/bin/bash
 set -e
 
+ARCH=$(uname -m)
 INIT=$(ps --no-headers -o comm 1)
+
 echo " "
-if [[ ${INIT} != "init" ]]; then
+if [[ "${ARCH}" != "x86_64" && "${ARCH}" != "i386" && "${ARCH}" != "i686" ]]; then
+  echo -e "\e[1;95mThis script is only for PC/Laptop architectures (x86_64 or i386/i686)\e[0;39m"
+  echo -e "\e[1;95mYour system architecture is ${ARCH}\e[0;39m"
+  echo -e "\e[1;95mAborting....\e[0;39m"
+  exit 0
+fi
+
+if [[ "${INIT}" != "init" ]]; then
   echo -e "\e[1;95mThis script is for OS running SysVinit (init)\e[0;39m"
   echo -e "\e[1;95mYour OS is running ${INIT}\e[0;39m"
   echo -e "\e[1;95mAborting....\e[0;39m"
   exit 0
 else
- echo -e "\e[1;95mYour system is running SysVinit (${INIT})\e[0;39m"
- echo -e "\e[1;95mProceeding with installation of fr24feed...\e[0;39m"
+  echo -e "\e[1;95mYour system is ${ARCH} running SysVinit (${INIT})\e[0;39m"
+  echo -e "\e[1;95mProceeding with installation of fr24feed...\e[0;39m"
 fi
-
 sleep 3
 echo " "
+
 echo -e "\e[1;95mDownloading init file from GitHub...\e[0;39m"
 echo " "
 sleep 3
